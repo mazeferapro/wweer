@@ -1,0 +1,47 @@
+:root {
+  --theme-border-outer: #dee2e6;
+}
+
+.page-header {
+  color: var(--bs-white);
+}
+
+a,
+a.page-link {
+  color: var(--bs-primary);
+}
+
+a:hover, a.page-link:hover {
+  color: var(--theme-secondary);
+}
+
+.nav-pills a.nav-link:not(.active):not(.disabled):not(:hover):not(:focus) {
+  color: var(--theme-primary);
+}
+
+.btn-outline-custom,
+.btn-outline-custom:hover,
+.page-link,
+.page-item.active .page-link,
+.page-item.disabled .page-link {
+  border-color: var(--theme-border-outer);
+}
+
+.form-control,
+.form-select,
+.page-link,
+.table {
+  background-color: rgba(var(--theme-bg-primary-rgb), calc(var(--theme-opacity)));
+}
+
+.page-item.disabled .page-link {
+  background-color: rgba(var(--theme-bg-primary-rgb), calc(var(--theme-opacity) * var(--theme-darken-opacity) * 15));
+}
+
+.progress-bar {
+  background-color: var(--bs-primary);
+}
+
+.discord-logo {
+  filter: invert(86%);
+}

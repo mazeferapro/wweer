@@ -1,0 +1,13 @@
+{
+    "private": true,
+    "scripts": {
+        "development": "mix",
+        "watch": "mix watch",
+        "production": "mix --production"
+    },
+    "devDependencies": {
+        "laravel-mix": "^6.0.49",
+        "vue-loader": "^15.10.1",
+        "vue-template-compiler": "^2.6.14"
+    }
+}

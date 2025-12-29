@@ -1,0 +1,12 @@
+<script>
+    Object.values(globalThis.store.paymentProcessors).forEach((processor) => {
+        processor.process = Function(`return function(payment) { ${processor.process_script} };`)();
+    });
+</script>
+
+{% for processor in payment_processors %}
+    {% set template_name = 'store/' ~ processor.identifier ~ '.twig' %}
+    {% if template_exists(template_name) %}
+        {% include template_name %}
+    {% endif %}
+{% endfor %}

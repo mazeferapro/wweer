@@ -1,0 +1,5 @@
+{% include 'users/_linked_accounts.twig' %}
+
+{% if auth.isSuperAdmin %}
+    {% include 'users/_administration.twig' %}
+{% endif %}

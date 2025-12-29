@@ -1,0 +1,81 @@
+{% extends 'templates/app.twig' %}
+
+{% block title %}Admin - Store{% endblock %}
+
+{% block content %}
+	<base-navbar
+        tabs
+        class="mb-3"
+        :links="[
+            {'name': 'Revenue', 'url': '#revenue', 'icon': 'fas fa-cash-register'},
+            {% if tabs.sales %}{'name': 'Sales', 'url': '#sales', 'icon': 'fas fa-percent'},{% endif %}
+            {% if tabs.settings %}{'name': 'Settings', 'url': '#settings', 'icon': 'fas fa-gear'},{% endif %}
+            {% if tabs.logs %}{'name': 'Logs', 'url': '#logs', 'icon': 'fas fa-receipt'}{% endif %}
+        ]"
+    ></base-navbar>
+	<div class="container">
+		<div class="justify-content-center">
+			<div class="tab-content">
+				<div class="tab-pane fade show active" id="revenue" role="tabpanel">
+					<div class="row justify-content-center text-center title">
+						<div class="col-auto" data-aos="fade-right">
+							<base-card header="Total revenue">
+								<span class="fs-1 px-3">{{ (total_revenue / 100)|round(2) }}
+									<small class="text-muted">{{ settings.store.currency }}</small>
+								</span>
+							</base-card>
+						</div>
+						<div class="col-auto" data-aos="fade-down">
+							<base-card header="Monthly revenue">
+								<span class="fs-1 px-3">{{ (monthly_revenue / 100)|round(2) }}
+									<small class="text-muted">{{ settings.store.currency }}</small>
+								</span>
+							</base-card>
+						</div>
+						<div class="col-auto" data-aos="fade-left">
+							<base-card header="Weekly revenue">
+								<span class="fs-1 px-3">{{ (weekly_revenue / 100)|round(2) }}
+									<small class="text-muted">{{ settings.store.currency }}</small>
+								</span>
+							</base-card>
+						</div>
+					</div>
+					<store-revenue-chart
+						border-color="{{ settings.general.get('color_scheme') == 'light' ? 'rgb(253, 116, 108)': 'rgb(255, 255, 255)'}}"
+					></store-revenue-chart>
+				</div>
+				{% if tabs.settings %}
+					<div class="tab-pane fade" id="settings" role="tabpanel">
+						<store-settings
+							:initial-settings="{{ settings.get('store', '{}') }}"
+							:currency-options="{{ currency_options|json_encode() }}"
+							base-url="{{ full_url_for('landing') }}"
+						></store-settings>
+					</div>
+				{% endif %}
+				{% if tabs.sales %}
+					<div class="tab-pane fade" id="sales" role="tabpanel">
+						<store-sale-manager :servers="{{ servers|json_encode(constant('JSON_FORCE_OBJECT')) }}"></store-sale-manager>
+					</div>
+				{% endif %}
+				{% if tabs.logs %}
+					<div class="tab-pane fade" id="logs" role="tabpanel">
+						<h3 class="title d-inline-block">{{ 'payments'|lang }}</h3>
+						<payments-table></payments-table>
+						<h3 class="title d-inline-block mt-4">{{ 'package_purchases'|lang }}</h3>
+						<package-purchases-table></package-purchases-table>
+						<h3 class="title d-inline-block mt-4">Failed payment logs</h3>
+						<failed-payment-logs-table></failed-payment-logs-table>
+					</div>
+				{% endif %}
+			</div>
+		</div>
+	</div>
+{% endblock %}
+
+{% block scripts %}
+	{% include 'store/_globals_script.twig' %}
+	<script src="{{ 'js/vendor~chart.js'|mix }}"></script>
+	<script src="{{ 'js/chart.js'|mix }}"></script>
+	<script>app.mounted(() => document.querySelector(`[role=tablist] a[href="${location.hash || '#revenue'}"]`).click());</script>
+{% endblock %}

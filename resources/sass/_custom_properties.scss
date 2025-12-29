@@ -1,0 +1,21 @@
+:root {
+  --theme-primary: rgb(var(--theme-primary-rgb));
+  --theme-secondary: rgb(var(--theme-secondary-rgb));
+
+  --theme-gradient: linear-gradient(to right, rgba(var(--theme-primary-rgb), var(--theme-opacity)), rgba(var(--theme-secondary-rgb), var(--theme-opacity)));
+  --theme-bg-outlined: var(--bs-light);
+
+  --theme-bg-page: rgb(var(--theme-bg-page-rgb));
+  --theme-bg-primary: rgb(var(--theme-bg-primary-rgb));
+  --theme-bg-secondary: rgb(var(--theme-bg-secondary-rgb));
+
+  --theme-opacity: 1;
+  --theme-darken-opacity: 0.04;
+
+  --theme-focus-box-shadow: 0 0 0 0.25rem rgba(var(--theme-primary-rgb), 0.25);
+
+  --bs-primary: var(--theme-primary);
+  --bs-primary-rgb: var(--theme-primary-rgb);
+  --bs-secondary: var(--theme-secondary);
+  --bs-secondary-rgb: var(--theme-secondary-rgb);
+}

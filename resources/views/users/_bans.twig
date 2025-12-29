@@ -1,0 +1,12 @@
+<base-card header="{{ 'bans'|lang }}">
+    {% if auth.canBan and auth.user.canTarget(user) %}
+        <ban-input-group
+            class="mb-4"
+            :offender-user-id="{{ user.id }}"
+        ></ban-input-group>
+    {% endif %}
+    <bans-table
+        :can-ban="{{ auth.canBan|json_encode() }}"
+        :offender-user-id="`{{ user.id }}`"
+    ></bans-table>
+</base-card>

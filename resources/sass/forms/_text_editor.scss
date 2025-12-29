@@ -1,0 +1,46 @@
+.text-editor,
+.text-editor .toolbar-bubble .toolbar {
+    padding: 0.375rem 0.75rem;
+    border: 1px solid;
+}
+
+.text-editor {
+    div:focus-visible {
+        outline: none;
+    }
+
+    .editor-content {
+        img {
+            max-width: 100%;
+        }
+    }
+
+    .toolbar-bubble .toolbar {
+        background-color: var(--theme-bg-primary);
+        border-color: var(--theme-border-outer);
+    }
+}
+
+.mention-list-items {
+    padding: 0;
+    max-height: 11em;
+    overflow-y: scroll;
+
+    &.form-control {
+        background-color: var(--theme-bg-primary);
+    }
+
+    .mention-list-item {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        padding: 0.375em;
+        background: transparent;
+        border: none;
+
+        &[aria-selected='true'] {
+            background-color: var(--theme-primary);
+            color: var(--bs-white);
+        }
+    }
+}

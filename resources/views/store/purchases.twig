@@ -1,0 +1,20 @@
+{% extends 'templates/app.twig' %}
+
+{% block title %}{{ 'store'|lang }} - {{ (auth.user == user ? 'purchases' : 'purchases_of_user')|lang(user.name) }}{% endblock %}
+
+{% block content %}
+    <div class="page-header">
+        <div class="container">
+            <h1 class="title">{{ block('title') }}</h1>
+        </div>
+    </div>
+    <div class="container">
+        <div class="justify-content-center">
+            {% include 'store/_purchases.twig' %}
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+	{% include 'store/_globals_script.twig' %}
+{% endblock %}

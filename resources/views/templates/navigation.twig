@@ -1,0 +1,29 @@
+{% extends 'templates/base.twig' %}
+
+{% block head_base %}
+	{{ parent() }}
+	<style>body { display: flex; flex-direction: column; min-height: calc(100vh - 56px); margin-top: 56px; }</style>
+{% endblock %}
+
+{% block body %}
+	{% include 'partials/_background.twig' %}
+
+	{% include 'partials/_navbar.twig' %}
+	{% if auth.isBanned %}
+		{% include 'partials/_banner.twig' with {'message': 'banned_banner_messsage'|lang, 'icon': 'fas fa-circle-exclamation'} only %}
+	{% endif %}
+	{% if maintenance_mode_enabled %}
+		{% include 'partials/_banner.twig' with {'message': 'maintenance_mode_admin_message'|lang, 'icon': 'fas fa-screwdriver-wrench'} only %}
+	{% endif %}
+	{% if auth.isAdmin and scheduler_inactive() %}
+		{% include 'partials/_banner.twig' with {'message': 'scheduler_inactive_admin_message'|lang(scheduler_inactive()), 'icon': 'fas fa-triangle-exclamation'} only %}
+	{% endif %}
+
+	{% block between %}{% endblock %}
+
+	{% if settings.general.get('footer_enabled', false) %}
+		{% include 'partials/_footer.twig' %}
+	{% endif %}
+
+	{% block body_scripts %}{% endblock %}
+{% endblock %}

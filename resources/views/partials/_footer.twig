@@ -1,0 +1,22 @@
+<footer class="footer mt-auto">
+	<div class="container mt-3 mb-1">
+		<div class="justify-content-center text-center mt-3">
+			<h3 class="title text-muted me-auto">
+				{% if settings.appearance.has('community_logo') %}
+					<img style="content: var(--theme-community-logo-url); max-height: 5vh;">
+				{% else %}
+					{{ settings.general.get('community_name', core_name) }}
+				{% endif %}
+			</h3>
+			{% if settings.general.has('terms') %}
+				<a class="mx-2 text-muted" href="{{ url_for('tos') }}">{{ 'tos'|lang }}</a>
+			{% endif %}
+			{% if settings.general.has('privacy') %}
+				<a class="mx-2 text-muted" href="{{ url_for('privacy') }}">{{ 'privacy_policy'|lang }}</a>
+			{% endif %}
+			{% if settings.general.has('impressum') %}
+				<a class="mx-2 text-muted" href="{{ url_for('impressum') }}">{{ 'impressum'|lang }}</a>
+			{% endif %}
+		</div>
+	</div>
+</footer>

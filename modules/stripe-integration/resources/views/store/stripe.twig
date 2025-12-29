@@ -1,0 +1,4 @@
+{% if settings.store.has('stripe_publishable_key') %}
+    <script src="https://js.stripe.com/v3/"></script>
+    <script>globalThis.store.paymentProcessors.stripe.publishableKey = '{{ settings.store.stripe_publishable_key }}';</script>
+{% endif %}

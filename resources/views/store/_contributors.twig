@@ -1,0 +1,53 @@
+<div class="row overflow-hidden mt-5">
+	{% if statistics.contributors.top is not empty %}
+		<div class="col-12 col-md-6" data-aos="fade-right">
+			<h3 class="title">{{ 'top_contributors'|lang }}</h3>
+			<div class="table-responsive">
+				<table class="table table-bordered table-striped table-custom">
+					<tbody>
+						{% for user in statistics.contributors.top %}
+							<tr>
+								<td class="align-middle">
+									<user-info :id="{{ user.id }}" name="{{ user.name }}" avatar="{{ user.avatar }}" color="{{ user.role.color }}"/>
+								</td>
+								<td class="align-middle">
+									<h5 class="title my-0">
+										{{ (user.store_payments_sum_total / 100)|round(2) }}
+										{{ settings.store.currency }}
+									</h5>
+								</td>
+							</tr>
+						{% endfor %}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	{% endif %}
+	{% if statistics.contributors.recent is not empty %}
+		<div class="col-12 col-md-6" data-aos="fade-left">
+			<h3 class="title">{{ 'recent_contributors'|lang }}</h3>
+			<div class="table-responsive">
+				<table class="table table-bordered table-striped table-custom">
+					<tbody>
+						{% for payment in statistics.contributors.recent %}
+							<tr>
+								<td class="align-middle">
+									<user-info :id="{{ payment.user.id }}" name="{{ payment.user.name }}" avatar="{{ payment.user.avatar }}" color="{{ payment.user.role.color }}"/>
+								</td>
+								<td class="align-middle">
+									<h5 class="title my-0">
+										{{ (payment.total / 100)|round(2) }}
+										{{ settings.store.currency }}
+									</h5>
+								</td>
+								<td class="align-middle text-muted">
+									<time-ago v-tooltip.hover.right title="{{ payment.timestamp|date('j F Y, G:i') }}" datetime="{{ payment.timestamp }} Z"></time-ago>
+								</td>
+							</tr>
+						{% endfor %}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	{% endif %}
+</div>

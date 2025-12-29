@@ -1,0 +1,30 @@
+{% extends 'templates/app.twig' %}
+
+{% block title %}{{ 'store'|lang }} - {{ 'credits'|lang }}{% endblock %}
+
+{% block content %}
+	{% include 'store/_navbar.twig' %}
+	<div class="container my-auto mt-3 mt-sm-auto">
+		<div class="justify-content-center">
+			{% if statistics.monthly_revenue %}
+				{% include 'store/_monthly_goal.twig' %}
+			{% endif %}
+			<div class="text-center" data-aos="fade-up">
+				{% if auth.check %}
+					<store-credits currency="{{ settings.store.currency ?? 'USD' }}" :minimum-purchase="{{ settings.store.minimum_purchase ?? 0 }}"></store-credits>
+					<p class="store-tos-disclaimer mt-4">{{ 'tos_purchase_disclaimer'|lang('<a href="' ~ url_for('tos') ~'">' ~ 'tos'|lang ~ '</a>')|safehtml|raw }}</p>
+				{% else %}
+					<p>{{ 'sign_in_to_purchase_credits'|lang }}</p>
+				{% endif %}
+			</div>
+			{% if statistics.contributors %}
+				{% include 'store/_contributors.twig' %}
+			{% endif %}
+		</div>
+	</div>
+{% endblock %}
+
+{% block scripts %}
+	{% include 'store/_globals_script.twig' %}
+	{% include 'store/_payment_processors.twig' %}
+{% endblock %}

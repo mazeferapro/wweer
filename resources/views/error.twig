@@ -1,0 +1,23 @@
+{% extends 'templates/base.twig' %}
+
+{% block title %}{{ error.title }}{% endblock %}
+
+{% block body %}
+	{% include 'partials/_background.twig' %}
+	<div class="container vh-100 d-flex align-items-center justify-content-center">
+		<div class="text-center">
+			<i class="fa-6x fa-solid fa-{{ error.code == 404 ? 'signs-post' : 'triangle-exclamation' }} mb-4"></i>
+			<h1 class="title">{{ error.title }}</h1>
+			<p>
+				{{ error.description }}
+			</p>
+			<p class="text-muted mt-4">
+				Click
+				<a onclick="window.history.back();" href="#">here</a>
+				to go back, or click
+				<a href="/">here</a>
+				to return to the home page.
+			</p>
+		</div>
+	</div>
+{% endblock %}

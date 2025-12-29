@@ -1,0 +1,142 @@
+{% if settings.appearance.has('background_image') %}
+	@import url("/css/bg-img.css?{{ core_version_hash }}");
+{% endif %}
+
+{% if not settings.has('appearance') or settings.appearance.get('color_scheme', 'user_preference') == 'user_preference' %}
+    @import url("/css/light.css?{{ core_version_hash }}") screen and (prefers-color-scheme: light);
+    @import url("/css/dark.css?{{ core_version_hash }}") screen and (prefers-color-scheme: dark);
+    @media (prefers-color-scheme: light) {
+        {% include 'partials/_color_scheme.css.twig' with { scheme: 'light' } %}
+    }
+    @media (prefers-color-scheme: dark) {
+        {% include 'partials/_color_scheme.css.twig' with { scheme: 'dark' } %}
+    }
+{% elseif settings.appearance.get('color_scheme') == 'dark' %}
+    @import url("/css/dark.css?{{ core_version_hash }}");
+    {% include 'partials/_color_scheme.css.twig' with { scheme: 'dark' } %}
+{% else %}
+    @import url("/css/light.css?{{ core_version_hash }}");
+    {% include 'partials/_color_scheme.css.twig' with { scheme: 'light' } %}
+{% endif %}
+
+{% if settings.appearance.get('modifier_blur') %}
+    :root {
+        --theme-opacity: {{ 1 - settings.appearance.get('modifier_blur') }};
+    }
+
+    .navbar-primary {
+        backdrop-filter: blur(10px);
+    }
+{% endif %}
+
+{% if not settings.appearance.get('modifier_gradient') %}
+    :root {
+        --theme-gradient: rgba(var(--theme-primary-rgb), var(--theme-opacity));
+    }
+{% else %}
+    .page-header {
+        background: var(--theme-gradient);
+    }
+{% endif %}
+
+{% if settings.appearance.get('modifier_slant') %}
+    .page-header {
+        clip-path: polygon(0 0, 100% 0, 100% 60%, 0 100%);
+        {% if settings.appearance.get('modifier_header_centered') %}
+            padding-bottom: 70px;
+        {% endif %}
+    }
+
+    .alternatebg:nth-child(2) {
+        clip-path: polygon(0 0, 100% 87px, 100% 100%, 0 100%);
+        padding-top: 8vh;
+        margin-top: -11.5vh;
+    }
+{% endif %}
+
+{% if settings.appearance.get('modifier_uppercase') %}
+    .title {
+        font-weight: 900;
+        text-transform: uppercase;
+    }
+{% endif %}
+
+{% if settings.appearance.get('modifier_header_centered') %}
+    .page-header {
+        text-align: center;
+    }
+{% endif %}
+
+{% if settings.appearance.has('modifier_border_radius') %}
+    :root {
+        --theme-border-radius: {{ settings.appearance.get('modifier_border_radius', '0.25') }}rem;
+    }
+
+    .btn, .badge, .card,
+    div.table-responsive,
+    .form-control, .form-select,
+    .form-switch .form-check-input,
+    .text-editor .toolbar-bubble .toolbar,
+    .modal-content,
+    .input-group-text,
+    .page-item .page-link.page-link, .page-item span,
+    .btn-group > .btn,
+    .input-group > .form-control,
+    .input-group > .form-select,
+    .input-group > .input-group-text,
+    .input-group > .btn,
+    div.swal2-popup, button.swal2-styled.swal2-styled, .swal2-input, .swal2-select,
+    .ace_editor {
+        border-radius: var(--theme-border-radius);
+    }
+
+    .card-img-top {
+        border-top-left-radius: calc(var(--theme-border-radius) - 1px);
+        border-top-right-radius: calc(var(--theme-border-radius) - 1px);
+    }
+
+    .table {
+        margin-bottom: 0;
+    }
+
+    .table-responsive {
+        margin-bottom: 1rem;
+    }
+
+    {% if settings.appearance.get('modifier_border_radius') > 0.1 %}
+        .page-item .page-link {
+            height: 35px;
+            width: 35px;
+            margin: 0 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    {% endif %}
+{% endif %}
+
+{% if settings.appearance.has('modifier_box_shadow') and settings.appearance.get('color_scheme') != 'dark' %}
+    {{ settings.appearance.get('color_scheme', 'user_preference') == 'user_preference' ? '@media (prefers-color-scheme: light) {' : '' }}
+    .card,
+    .table-responsive,
+    .dropdown-menu,
+    .discord-widget,
+    .swal2-modal.swal2-popup {
+        box-shadow:
+            0px 15px 40px rgba(50, 50, 50, calc(var(--theme-darken-opacity) * 3)),
+            0px 5px 15px rgba(0, 0, 0, calc(var(--theme-darken-opacity) * 2));
+        border: none;
+    }
+    {{ settings.appearance.get('color_scheme', 'user_preference') == 'user_preference' ? '}' : '' }}
+{% endif %}
+
+{% if settings.appearance.get('modifier_seasonal_winter') %}
+    .snow {
+        z-index: 1030 !important;
+        pointer-events: none;
+    }
+{% endif %}
+
+{% if settings.appearance.has('custom_css') %}
+	{{ settings.appearance.custom_css }}
+{% endif %}

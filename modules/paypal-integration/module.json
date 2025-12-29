@@ -1,0 +1,9 @@
+{
+    "name": "PayPal",
+    "identifier": "paypal-integration",
+    "version": "1.1.1",
+    "description": "PayPal store integration.",
+    "providers": [
+        "Modules\\PaypalIntegration\\Providers\\PaypalServiceProvider"
+    ]
+}

@@ -1,0 +1,9 @@
+{
+    "name": "Loading screens",
+    "identifier": "loading-screens",
+    "version": "1.2.0",
+    "description": "A loading screen builder for Garry's Mod.",
+    "providers": [
+        "Modules\\LoadingScreens\\Providers\\LoadingScreensServiceProvider"
+    ]
+}

@@ -1,0 +1,39 @@
+{% set user_merge_onclick %}
+   globalThis.Swal.fire({
+        title: '{{ 'merge_title'|lang }}',
+        text: '{{ 'merge_description'|lang }}',
+        confirmButtonColor: '#D33',
+        confirmButtonText: '{{ 'merge'|lang }}',
+        showCancelButton: true,
+        input: 'number',
+        inputAttributes: { autocomplete: 'off', min: 1 },
+        inputPlaceholder: '{{ 'merge_target_placeholder'|lang }}',
+        inputValidator: async (targetUserId) => {
+            if (!targetUserId) return '{{ 'merge_error_id_type'|lang }}';
+
+            await globalThis.app.instance.$http.get(`/users/${targetUserId}`);
+
+            globalThis.Swal.fire({
+                title: '{{ 'merge_title'|lang }}',
+                text: '{{ 'merge_confirm_description'|lang }}',
+                icon: 'question',
+                confirmButtonColor: '#D33',
+                confirmButtonText: '{{ 'merge'|lang }}',
+                showCancelButton: true,
+            })
+                .then(({ value: confirmed }) => confirmed &&
+                    globalThis.app.instance.$http.post(`/api/users/${targetUserId}/merge`, { source_user_id: '{{ user.id }}' })
+                        .then(() => location.replace(`/users/${targetUserId}`))
+                );
+        }
+    });
+{% endset %}
+
+<base-card header="{{ 'administration'|lang }}">
+    {% if auth.isSuperAdmin %}
+        <base-button
+            :icon="['fas', 'fa-user-group']"
+            onclick="{{ user_merge_onclick }}"
+        >{{ 'merge_btn'|lang }}</base-button>
+    {% endif %}
+</base-card>

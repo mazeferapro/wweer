@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{ locale }}" data-url-path="{{ current_url() }}">
+    <head>
+        {% block head_base %}
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+            <title>{{ block('title') }} &middot; {{ settings.general.get('community_name', core_name) }}</title>
+            {% include 'partials/_favicon.twig' %}
+            {% include 'partials/_opengraph.twig' with { title: block('title') } %}
+            {% include 'partials/_style.twig' %}
+            {% block head %}{% endblock %}
+        {% endblock %}
+    </head>
+    <body>
+        {% block body %}{% endblock %}
+    </body>
+</html>

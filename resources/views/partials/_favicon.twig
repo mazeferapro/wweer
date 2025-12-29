@@ -1,0 +1,12 @@
+{% if settings.has('appearance') %}
+    {% if settings.appearance.get('color_scheme', 'user_preference') == 'user_preference' %}
+        <link rel="icon" href="{{ settings.appearance.get('favicon', favicon_fallback) }}" media="(prefers-color-scheme: light)">
+        <link rel="icon" href="{{ settings.appearance.get('favicon_dark', settings.appearance.get('favicon', favicon_fallback)) }}" media="(prefers-color-scheme: dark)">
+    {% elseif settings.appearance.get('color_scheme') == 'dark' %}
+        <link rel="icon" href="{{ settings.appearance.get('favicon_dark', settings.appearance.get('favicon', favicon_fallback)) }}">
+    {% else %}
+        <link rel="icon" href="{{ settings.appearance.get('favicon', favicon_fallback) }}">
+    {% endif %}
+{% else %}
+    <link rel="icon" href="{{ favicon_fallback }}">
+{% endif %}

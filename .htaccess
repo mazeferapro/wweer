@@ -1,0 +1,13 @@
+RewriteEngine On
+RewriteBase /
+
+RewriteCond %{REQUEST_URI} ^/(?:[^.]+)\.(?:png|jpg|svg|gif|css(?:\.map)?|js(?:\.map)?|otf|ico|mp4|webm)$ [NC]
+RewriteCond %{DOCUMENT_ROOT}/public%0 -f
+RewriteRule ^ public%0 [END]
+
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^ public/index.php [END]
+
+SetEnvIf Authorization .* HTTP_AUTHORIZATION=$0
+
+DirectorySlash Off

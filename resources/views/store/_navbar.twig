@@ -1,0 +1,25 @@
+{% if settings.store.get('credits_enabled', false) and settings.store.get('credits_purchase_enabled', false) %}
+    <base-navbar
+        :links="[
+            {'name': 'Credits', 'url': '{{ url_for('store') }}', 'icon': 'fas fa-coins'},
+            {'name': 'Packages', 'url': '{{ url_for('store_servers') }}', 'icon': 'fas fa-shopping-cart'},
+        ]"
+        current-url="{{ current_url() }}"
+    ></base-navbar>
+{% endif %}
+
+{% include 'store/_navbar_servers.twig' %}
+
+{% if auth_game_unlinked %}
+    {% if auth.check %}
+        <a href="{{ url_for('user', { id: auth.user.id }) }}#settings" style="z-index: 1;">
+            {% include 'partials/_banner.twig' with {'message': 'packages_unlinked_banner_message'|lang, 'icon': 'fas fa-link-slash'} only %}
+        </a>
+    {% endif %}
+{% endif %}
+
+{% if store_active_sale and '/store/' in current_url() %} 
+    <div class="py-2 py-xxl-3 text-center text-white" style="z-index: 1; background-color: {{ store_active_sale.color }}">
+        <b>{{ store_active_sale.name }}{{ store_active_sale.description ? ':' : '' }}</b> {{ store_active_sale.description }}
+    </div>
+{% endif %}

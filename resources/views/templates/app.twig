@@ -1,0 +1,27 @@
+{% extends 'templates/navigation.twig' %}
+
+{% block between %}
+	<div id="app" class="d-flex flex-column flex-grow-1">
+		{% if '/admin/' in current_url() %}
+			{% include 'admin/_navbar.twig' %}
+		{% endif %}
+		{% block content %}{% endblock %}
+	</div>
+
+	{# deprecated 2.13.0 #}
+	{% block contentnoapp %}{% endblock %}
+{% endblock %}
+
+{% block body_scripts %}
+	{# deprecated 2.13.0 #}
+	{% block prescripts %}{% endblock %}
+
+	{% include 'templates/_app_scripts.twig' %}
+
+	{# deprecated 2.13.0 #}
+	{% block bodyscripts %}{% endblock %}
+	
+	{% block scripts %}{% endblock %}
+
+	<script>globalThis.app.mount();</script>
+{% endblock %}

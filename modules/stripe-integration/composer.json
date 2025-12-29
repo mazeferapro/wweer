@@ -1,0 +1,11 @@
+{
+    "require": {
+        "stripe/stripe-php": "^9.2"
+    },
+    "config": {
+        "platform-check": false
+    },
+    "scripts": {
+        "post-update-cmd": "cd ./vendor/stripe/stripe-php/ && rm -rf $(ls --all --ignore LICENSE --ignore data --ignore lib --ignore . --ignore ..)"
+    }
+}

@@ -1,0 +1,26 @@
+{% extends baseTemplate %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+    {% for path in includes %}
+        {% include path ignore missing %}
+    {% endfor %}
+    <div class="container">
+        <div class="justify-content-center">
+            {% for name, props in components %}
+                <{{ name }}
+                    {% for name, data in props %}
+                        :{{ name }}="{{ data|json_encode(constant('JSON_FORCE_OBJECT')) }}"
+                    {% endfor %}
+                ></{{ name }}>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    {% for script in scripts %}
+        <script{% if script.url %} src="{{ script.url }}"{% endif %} type="text/javascript">{{ script.content ?? '' }}</script>
+    {% endfor %}
+{% endblock %}

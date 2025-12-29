@@ -1,0 +1,9 @@
+{
+    "name": "BitPay",
+    "identifier": "bitpay-integration",
+    "version": "1.0.4",
+    "description": "BitPay store integration.",
+    "providers": [
+        "Modules\\BitpayIntegration\\Providers\\BitpayServiceProvider"
+    ]
+}

@@ -1,0 +1,17 @@
+#!/usr/bin/env php
+<?php
+
+use Illuminate\Console\Application as ConsoleApp;
+
+/**
+ * @var \Slim\App
+ */
+$slimApp = require __DIR__ . '/bootstrap/app.php';
+
+$consoleApp = $slimApp->getContainer()
+    ->get(ConsoleApp::class);
+
+if (!$consoleApp instanceof ConsoleApp)
+    return;
+
+$consoleApp->run();

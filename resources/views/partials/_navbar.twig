@@ -1,0 +1,181 @@
+<nav class="navbar navbar-primary fixed-top navbar-expand-lg text-nowrap navbar-dark bg-primary{% if settings.appearance.get('modifier_navbar_wide') %} px-3{% endif %}">
+	{% if not settings.appearance.get('modifier_navbar_wide') %}<div class="container">{% endif %}
+	<a class="navbar-brand" href="/">
+		{% if settings.appearance.has('community_logo') %}
+			<img alt="{{ settings.general.get('community_name', core_name) }}" style="content: var(--theme-community-logo-url); max-height: 40px;">
+		{% else %}
+			{{ settings.general.get('community_name', core_name) }}
+		{% endif %}
+	</a>
+	<div class="navbar-collapse collapse w-75 order-1 order-lg-0" id="navbar_primary_collapse">
+		<ul class="navbar-nav">
+			{% if settings.general.get('home_enabled', false) %}
+				<li class="nav-item">
+					<a class="nav-link {{ is_current_url('landing') ? 'active' }}" href="{{ url_for('landing') }}">
+						<i class="fas fa-home me-1"></i>{{ 'home'|lang }}
+					</a>
+				</li>
+			{% endif %}
+			{% if settings.general.get('store_enabled', false) %}
+				{% if settings.store.get('credits_enabled', false) and settings.store.get('credits_purchase_enabled', false) %}
+					<li class="nav-item dropdown {{ '/store/' in current_url() ? 'show' }}">
+						<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+							<i class="far fa-credit-card me-1"></i>{{ 'store'|lang }}
+							{% if store_active_sale %}
+								<span class="badge" style="background-color: {{ store_active_sale.color }}">{{ 'sale'|lang }}</span>
+							{% endif %}
+						</a>
+						<div class="dropdown-menu {% if settings.appearance.get('color_scheme') == 'dark' %}dropdown-menu-dark{% endif %}">
+							<a class="dropdown-item" href="{{ url_for('store') }}">
+								<i class="fas fa-coins fa-fw me-1"></i>{{ 'credits'|lang }}
+                            </a>
+							<a class="dropdown-item" href="{{ url_for('store_servers') }}">
+								<i class="fas fa-shopping-cart fa-fw me-1"></i>{{ 'packages'|lang }}
+                            </a>
+						</div>
+					</li>
+				{% else %}
+					<li class="nav-item">
+						<a class="nav-link {{ '/store/' in current_url() ? 'active' }}" href="{{ url_for('store_servers') }}">
+							<i class="fas fa-credit-card me-1"></i>{{ 'store'|lang }}
+							{% if store_active_sale %}
+								<span class="badge" style="background-color: {{ store_active_sale.color }}">{{ 'sale'|lang }}</span>
+							{% endif %}
+						</a>
+					</li>
+				{% endif %}
+			{% endif %}
+			{% if settings.general.get('ban_list_visibility') == 'public' %}
+				<li class="nav-item">
+					<a class="nav-link {{ is_current_url('bans') ? 'active' }}" href="{{ url_for('bans') }}">
+						<i class="fas fa-ban me-1"></i>{{ 'bans'|lang }}
+                    </a>
+				</li>
+			{% endif %}
+			{% if settings.general.get('user_list_visibility') == 'public' %}
+				<li class="nav-item">
+					<a class="nav-link {{ is_current_url('users') ? 'active' }}" href="{{ url_for('users') }}">
+						<i class="fas fa-users me-1"></i>{{ 'users'|lang }}
+                    </a>
+				</li>
+			{% endif %}
+			{% if auth.check and auth.isAdmin %}
+				<li class="nav-item dropdown {{ '/admin/' in current_url() ? 'show' }}">
+					<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+						<i class="fas fa-lock me-1"></i>Admin
+					</a>
+					<div class="dropdown-menu {% if settings.appearance.get('color_scheme') == 'dark' %}dropdown-menu-dark{% endif %}">
+						{% for link in admin_links %}
+							<a class="dropdown-item" href="{{ link.url }}">
+								<i class="{{ link.icon }} fa-fw me-1"></i>{{ link.name }}
+							</a>
+						{% endfor %}
+					</div>
+				</li>
+			{% endif %}
+			{% for link in navbar_links %}
+				{% if not link.admin_only or auth.admin %}
+					{% if not link.nested_links %}
+						<li class="nav-item">
+							<a class="nav-link{{ (not link.external and link.url == current_url()) ? ' active' }}" {% if link.external %}target="_blank" rel="noopener" {% endif %}href="{{ link.url }}">
+								<i class="{{ link.icon }} me-1"></i>{{ link.localize ? link.name|lang : link.name }}
+								{% if link.external %}
+									<i class="fas fa-external-link fa-xs ms-1"></i>
+								{% endif %}
+							</a>
+						</li>
+					{% else %}
+						<li class="nav-item dropdown{{ (not link.external and link.url in current_url()) ? ' show' }}">
+							<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+								<i class="{{ link.icon }} me-1"></i>{{ link.localize ? link.name|lang : link.name }}
+							</a>
+							<div class="dropdown-menu {% if settings.appearance.get('color_scheme') == 'dark' %}dropdown-menu-dark{% endif %}">
+								{% for nested_link in link.nested_links %}
+									<a class="dropdown-item" {% if nested_link.external %}target="_blank" rel="noopener" {% endif %}href="{{ nested_link.url }}">
+										<i class="{{ nested_link.icon }} me-1"></i>{{ link.localize ? nested_link.name|lang : nested_link.name }}
+										{% if nested_link.external %}
+											<i class="fas fa-external-link fa-xs ms-1"></i>
+										{% endif %}
+									</a>
+								{% endfor %}
+							</div>
+						</li>
+					{% endif %}
+				{% endif %}
+			{% endfor %}
+		</ul>
+	</div>
+	<div class="d-flex align-items-center">
+		{% if auth.check == false %}
+			{% set primaryAuthProviderKey = auth.getPrimaryProviderKey() %}
+			{% if primaryAuthProviderKey != 'any' %}
+				{% set provider = auth.getProviders()[primaryAuthProviderKey] %}
+				<a href="{{ url_for('auth_provider', {'provider': primaryAuthProviderKey}, {'redirect': current_url()}) }}">
+					{% if not provider.button_image %}
+						<button class="btn btn-outline-custom">
+							<i class="{{ provider.icon }} me-1"></i>
+							{{ 'sign_in'|lang }}
+						</button>
+					{% else %}
+						<img class="btn" alt="{{ 'sign_in'|lang }}" src="{{ provider.button_image }}">
+					{% endif %}
+				</a>
+			{% elseif not is_current_url('auth') %}
+				<a class="btn btn-outline-custom" href="{{ url_for('auth', {}, {'redirect': current_url()}) }}">
+					{{ 'sign_in'|lang }}
+				</a>
+			{% endif %}
+		{% else %}
+			{% if settings.store.get('credits_enabled') and '/store/' in current_url()  %}
+				<span class="title me-2 text-white">
+					<i class="fas fa-coins me-1"></i>{{ auth.user.credits.exists ? auth.user.credits.balance : 0 }}
+				</span>
+			{% endif %}
+			{% if auth.user.unread_notifications.count > 0 %}
+				<div class="d-flex me-2">
+					<a href="{{ url_for('notifications') }}" aria-label="{{ 'notifications'|lang }}">
+						<span class="badge bg-danger">{{ auth.user.unread_notifications.count }}</span>
+					</a>
+				</div>
+			{% endif %}
+			<div class="dropdown">
+				<a href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+					<img class="avism" src="{{ auth.user.avatar }}" alt="{{ 'avatar'|lang }}" onerror="this.onerror=null; this.src='/img/avatar.svg'">
+				</a>
+				<div class="dropdown-menu {% if settings.appearance.get('color_scheme') == 'dark' %}dropdown-menu-dark{% endif %} dropdown-menu-end">
+					<a class="dropdown-item" href="{{ url_for('user', { 'id': auth.user.id }) }}">
+						<i class="fas fa-user fa-fw  me-1"></i>{{ 'profile'|lang }}
+                    </a>
+					<a class="dropdown-item" href="{{ url_for('notifications') }}">
+						<i class="fas fa-bell fa-fw  me-1"></i>{{ 'notifications'|lang }}
+                    </a>
+					{% if settings.general.get('store_enabled', false) %}
+						<a class="dropdown-item" href="{{ url_for('store_purchases') }}">
+							<i class="fas fa-receipt fa-fw  me-1"></i>{{ 'purchases'|lang }}
+                        </a>
+					{% endif %}
+					{% if auth.isImpersonator %}
+						<form action="{{ url_for('auth_unimpersonate') }}" method="post">
+							<input type="hidden" name="redirect" value="{{ current_url() }}">
+							<button class="dropdown-item">
+								<i class="fas fa-user-slash fa-fw  me-1"></i>Stop impersonating
+                            </button>
+						</form>
+					{% else %}
+						<form action="{{ url_for('logout') }}" method="post">
+							<input type="hidden" name="redirect" value="{{ current_url() }}">
+							<input type="hidden" name="logout" value="1">
+							<button style="cursor: pointer;" class="dropdown-item">
+								<i class="fas fa-sign-out-alt fa-fw me-1"></i>{{ 'sign_out'|lang }}
+                            </button>
+						</form>
+					{% endif %}
+				</div>
+			</div>
+		{% endif %}
+		<a class="d-lg-none ms-1 p-1 navbar-toggler-custom collapsed" href="#" role="button" data-bs-toggle="collapse" data-bs-target="#navbar_primary_collapse" aria-controls="navbar_primary_collapse" aria-expanded="false">
+			<i class="fa-fw fa-lg fas fa-bars"></i>
+		</a>
+	</div>
+	{% if not settings.appearance.get('modifier_navbar_wide') %}</div>{% endif %}
+</nav>

@@ -1,0 +1,39 @@
+{% extends 'templates/app.twig' %}
+
+{% block title %}{{ '/store/' in current_url() ? 'store'|lang : 'Admin' }} - {{ 'choose_a_server'|lang }}{% endblock %}
+
+{% block content %}
+	{% if '/store/' in current_url() %}
+		{% include 'store/_navbar.twig' %}
+	{% endif %}
+	<div class="container my-auto mt-3 mt-md-auto">
+		<div class="row justify-content-center">
+			{% if statistics.monthly_revenue %}
+				<div class="row mt-md-3 mb-4">
+					{% include 'store/_monthly_goal.twig' %}
+				</div>
+			{% endif %}
+			{% for server in servers %}
+				<div class="col-auto" data-aos="fade-up">
+					<base-card class="hoverscale text-center" img-src="{{ server.imageURL }}" style="width: 18rem;">
+						<h2 class="mb-4">{{ server.name }}</h2>
+						<a href="packages/{{ server.id }}" class="btn btn-lg btn-block btn-outline-custom">{{ '/store/' in current_url() ? 'browse_packages'|lang : 'Configure packages' }}</a>
+					</base-card>
+				</div>
+			{% endfor %}
+			{% if servers is empty %}
+				<div class="col-md-4" data-aos="fade-up">
+					<base-card class="hoverscale text-center" header="No servers found">
+						Create one <a href="{{ url_for('admin_servers') }}">here</a>.
+						{% if current_url() != url_for('admin_packages')  %}
+							Add packages to it <a href="{{ url_for('admin_packages') }}">here</a>.
+						{% endif %}
+					</base-card>
+				</div>
+			{% endif %}
+			{% if statistics.contributors %}
+				{% include 'store/_contributors.twig' %}
+			{% endif %}
+		</div>
+	</div>
+{% endblock %}

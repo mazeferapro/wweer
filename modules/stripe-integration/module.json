@@ -1,0 +1,9 @@
+{
+    "name": "Stripe",
+    "identifier": "stripe-integration",
+    "version": "1.2.0",
+    "description": "Stripe store integration.",
+    "providers": [
+        "Modules\\StripeIntegration\\Providers\\StripeServiceProvider"
+    ]
+}

@@ -1,0 +1,49 @@
+<base-card
+    caption
+    img-class="blurred-profile"
+    img-src-fallback="/img/avatar.svg"
+    img-src="{{ user.avatar }}"
+>
+    <div class="row text-center justify-content-center d-flex align-items-center mb-2" style="margin-top: -6.5em">
+        <div class="col-auto">
+            <div class="avatar avatar-bordered avatar-{{ user.status }} mb-3">
+                <img src="{{ user.avatar }}" onerror="this.onerror=null; this.src='/img/avatar.svg'">
+            </div>
+        </div>
+        <div class="col-auto d-flex align-items-center">
+            <h1 class="title my-0">{{ user.name }}</h1>
+            {% if auth.isAdmin %}
+                <span v-tooltip.hover.bottom="'User ID'" class="fs-3 ms-2 text-muted">#{{ user.id }}</span>
+            {% endif %}
+            {% if canImpersonate %}
+                <user-impersonate-button
+                    class="ms-2 ms-md-4"
+                    :user="{{ user|json_encode() }}"
+                />
+            {% endif %}
+        </div>
+        {% if user.getExternalAccount('steam') %}
+            <div class="col-auto">
+                <div class="row justify-content-center mt-3">
+                    <div class="col-auto">
+                        <div class="input-group mb-3">
+                            <a target="_blank" href="https://steamcommunity.com/profiles/{{ user.getExternalAccountId('steam') }}" class="btn btn-outline-custom">
+                                <i class="fab fa-steam me-1"></i>{{ 'steam_btn'|lang }}
+                            </a>
+                            <input class="form-control border-custom" style="text-align: center;" onclick="this.select()" value="{{ user.getExternalAccountId('steam') }}" readonly>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+    <div class="d-flex flex-wrap justify-content-center">
+        <user-roles
+            :auth={{ user_roles_auth|json_encode() }}
+            :roles="{{ roles|json_encode() }}"
+            :user="{{ user|json_encode() }}"
+        ></user-roles>
+    </div>
+</base-card>
+
+{% include 'users/_info.twig' %}

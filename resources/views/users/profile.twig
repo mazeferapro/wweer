@@ -1,0 +1,29 @@
+{% extends 'templates/app.twig' %}
+
+{% block title %}{{ 'profile_page_title'|lang(user.name) }}{% endblock %}
+
+{% block content %}
+    <base-navbar
+        tabs
+        class="mb-3"
+        :links="{{ tabs|map(tab => tab.link)|json_encode() }}"
+    ></base-navbar>
+    <div class="container">
+        <div class="justify-content-center">
+            <div class="tab-content">
+                {% for key, tab in tabs|filter(tab => template_exists(tab.template.name)) %}
+                    <div class="tab-pane fade" id="{{ tab.name ?: key }}" role="tabpanel">
+                        {% include tab.template.name with tab.template.data ?: [] %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    {% for key, tab in tabs|filter(tab => tab.template.scripts_name and template_exists(tab.template.scripts_name)) %}
+        {% include tab.template.scripts_name with tab.template.data ?: [] %}
+    {% endfor %}
+    <script>app.mounted(() => document.querySelector(`[role=tablist] a[href="${location.hash || '{{ tabs[0].link.url }}'}"]`).click());</script>
+{% endblock %}

@@ -1,0 +1,9 @@
+{
+    "name": "Minecraft integration",
+    "identifier": "minecraft-integration",
+    "version": "1.0.1",
+    "description": "Minecraft user account & game integration. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.",
+    "providers": [
+        "Modules\\MinecraftIntegration\\Providers\\MinecraftServiceProvider"
+    ]
+}

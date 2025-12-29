@@ -1,0 +1,7 @@
+<script>
+    globalThis.store = {
+        credits: {{ settings.store.get('credits_enabled', false) ? 'true' : 'false' }},
+        currency: '{{ settings.store.currency }}',
+        paymentProcessors: {{ payment_processors|json_encode|raw }},
+    };
+</script>

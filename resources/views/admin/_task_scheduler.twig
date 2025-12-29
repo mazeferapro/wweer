@@ -1,0 +1,20 @@
+<base-card>
+	<div slot="header">
+		<span class="fs-5">
+			Task scheduler
+			<base-tooltip class="ms-1" text="The task scheduler runs background tasks such as RCON-based store package actions."></base-tooltip>
+		</span>
+	</div>
+	{% if scheduler_inactive() or not scheduler.last_invocation %}
+		<h6 class="title">Configuration</h6>
+		<p>To enable the task scheduler on a Linux-based OS with cron installed, run the <code>crontab -e</code> command as the user <code>{{ scheduler.user }}</code> and add the following configuration entry.</p>
+		<code>{{ scheduler.command }}</code>
+	{% endif %}
+	{% if scheduler.last_invocation %}
+		<h6 class="title">Status</h6>
+		<p class="{{ scheduler_inactive() ? 'text-danger' : 'text-muted' }}">
+			Last invocation
+			<time-ago v-tooltip.hover.bottom title="{{ scheduler.last_invocation }}Z" datetime="{{ scheduler.last_invocation }}Z"></time-ago>.
+		</p>
+	{% endif %}
+</base-card>

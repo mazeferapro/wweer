@@ -1,0 +1,13 @@
+{% extends 'templates/app.twig' %}
+
+{% block title %}Admin - Loading screens{% endblock %}
+
+{% block content %}
+	<div class="container">
+		<loading-screen-manager loading-url="{{ full_url_for('loading', {'id': ''}) }}" steamid="{{ auth.user.steamid }}"></loading-screen-manager>
+	</div>
+{% endblock %}
+
+{% block scripts %}
+	<script src="{{ 'loading-screens'|modulemix('/js/app.js') }}"></script>
+{% endblock %}

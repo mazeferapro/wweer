@@ -1,0 +1,30 @@
+{% extends 'templates/app.twig' %}
+
+{% block title %}{{ 'sign_in'|lang }}{% endblock %}
+
+{% block content %}
+	<div class="page-header">
+		<h1 class="title container">{{ block('title') }}</h1>
+	</div>
+	<div class="container">
+		<div class="card col-lg-6 offset-lg-3 col-12 py-5 px-2 text-center" data-aos="fade-up">
+			<p class="fw-light">{{ 'sign_in_description'|lang }}</p>
+			<div class="d-flex flex-wrap justify-content-center align-items-center">
+				{% for provider_id, provider in auth_providers %}
+					<a
+						class="{{ loop.first ? '' : 'ms-3' }} mt-2"
+						href="{{ url_for('auth_provider', {'provider': provider_id}, {'redirect': redirect}) }}"
+					>
+						{% if not provider.button_image %}
+							<base-button icon="{{ provider.icon }}">
+								{{ provider.name }}
+							</base-button>
+						{% else %}
+							<img class="btn" alt="{{ 'sign_in'|lang }}" src="{{ provider.button_image }}">
+						{% endif %}
+					</a>
+				{% endfor %}
+			</div>
+		</div>
+	</div>
+{% endblock %}

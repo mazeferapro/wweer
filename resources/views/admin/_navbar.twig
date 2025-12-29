@@ -1,0 +1,5 @@
+<base-navbar
+    {% if not (url_for('admin_store') == current_url() or '/packages/' in current_url()) %}class="mb-3"{% endif %}
+    :links="{{ admin_links|json_encode() }}"
+    current-url="{{ current_url() }}"
+></base-navbar>

@@ -1,0 +1,54 @@
+<base-card header="{{ 'linked_accounts'|lang }}">
+    {% set provider_list_empty = true %}
+    {% for provider_id, provider in auth_providers %}
+        {% if auth.user.id == user.id or user.getExternalAccountId(provider_id) != null %}
+            <div class="d-flex justify-content-center align-items-center{% if not provider_list_empty %} mt-3{% endif %}">
+                <base-icon class="fa-2x me-2" icon="{{ provider.icon }}"></base-icon>
+                <h5 class="title text-nowrap mb-0 me-3">{{ provider.name }}</h5>
+                {% if user.getExternalAccountId(provider_id) != null %}
+                    <span>
+                        <base-input class="text-center" value="{{ user.getExternalAccountId(provider_id) }}" onclick="this.select()" readonly></base-input>
+                    </span>
+                    {% if auth.isSuperAdmin and auth.getPrimaryProviderKey() is not same as provider_id %}
+                        <base-button
+                            class="ms-3"
+                            :icon="['fas', 'fa-link-slash']"
+                            onclick="
+                                globalThis.Swal.fire({
+                                    title: '{{ 'unlink_confirm_title'|lang }}',
+                                    text: '{{ 'unlink_confirm_description'|lang(provider.name) }}',
+                                    icon: 'question',
+                                    showCancelButton: true,
+                                    confirmButtonColor: '#d33',
+                                    confirmButtonText: '{{ 'unlink'|lang }}',
+                                })
+                                    .then(({ value }) => value &&
+                                        globalThis.app.instance.$http.delete('{{ url_for('auth_unlink', { 'id': user.id, 'provider': provider_id }) }}')
+                                            .then(() => location.reload())
+                                    );
+                            "
+                        >{{ 'unlink'|lang }}</base-button>
+                    {% endif %}
+                {% elseif provider.link_command == null %}
+                    <a href="{{ url_for('auth_provider', {'provider': provider_id }) }}">
+                        {% if not provider.button_image %}
+                            <base-button icon="{{ provider.icon }}">
+                                {{ 'link'|lang }}
+                            </base-button>
+                       {% else %}
+                           <img class="btn" alt="{{ 'link'|lang }}" src="{{ provider.button_image }}">
+                        {% endif %}
+                    </a>
+                {% else %}
+                    <span v-tooltip.hover.bottom :title="'link_command_tooltip'|lang('{{ provider.name }}')">
+                        <base-input class="text-center" value="{{ provider.link_command }}" onclick="this.select()" readonly></base-input>
+                    </span>
+                {% endif %}
+            </div>
+            {% set provider_list_empty = false %}
+        {% endif %}
+    {% endfor %}
+    {% if provider_list_empty %}
+        <p class="mb-0 text-center">{{ 'no_linked_accounts'|lang }}</p>
+    {% endif %}
+</base-card>

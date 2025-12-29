@@ -1,0 +1,286 @@
+{% extends 'templates/base.twig' %}
+
+{% block title %}Loading screen ({{ loadingscreen.name }}){% endblock %}
+
+{% block head %}
+	{# Awesomium (legacy browser) compatibility fixes and slight style adjustments: #}
+	<style>
+		:root {
+			--theme-opacity: 1;
+		}
+
+		body {
+			{% if loadingscreen.background %}
+				background: url("{{ loadingscreen.background }}") no-repeat center center fixed;
+				background-size: cover;
+				-moz-background-size: cover;
+				-webkit-background-size: cover;
+				-o-background-size: cover;
+			{% else %}
+				background-image: radial-gradient(#555 5%, #212529 5%);
+				background-size: 25px 25px;
+				{# Color scheme -specific fallbacks for the background gradient. #}
+				background-color: #{{ settings.appearance.get('color_scheme', 'user_preference') == 'dark' ? '222' : 'DADADA' }};
+			{% endif %}
+
+			overflow: hidden;
+
+			{# Disable flexbox. #}
+			display: auto;
+			min-height: auto;
+		}
+
+		.progress,
+		.progress-bar {
+			display: block;
+			height: 16px;
+			width: 100%;
+		}
+
+		.row {
+			display: inline-block;
+		}
+		.col-4 {
+			float: left;
+		}
+
+		.profilecircle {
+			border: 0;
+		}
+
+		.progress-bar.bg-custom {
+			background-color: {{ appearance.color_primary_hex.light }};
+		}
+
+		{% if settings.appearance.get('color_scheme') == 'dark' %}
+			body {
+				{# Custom property fallback. #}
+				color: #FFF;
+			}
+
+			.card {
+				background-color: {{ appearance.color_background_primary_hex.dark }};
+			}
+
+			.progress-bar.bg-custom {
+				background-color: {{ appearance.color_primary_hex.dark }};
+			}
+		{% else %}
+			.title-main {
+				color: #fff;
+			}
+
+			{% if settings.appearance.get('color_scheme', 'user_preference') == 'user_preference' %}
+				@media (prefers-color-scheme: dark) {
+					.progress-bar.bg-custom {
+						background-color: {{ appearance.color_primary_hex.dark }};
+					}
+				}
+			{% endif %}
+		{% endif %}
+	</style>
+{% endblock %}
+
+{% set columns = 2 %}
+{% if loadingscreen.about_us or loadingscreen.rules %}
+	{% set columns = 3 %}
+{% endif %}
+
+{% block body %}
+	<div class="loading-wrapper">
+		<div class="text-center">
+			<h1 class="title-main ci" data-aos="fade-down">
+				{% if settings.appearance.has('community_logo') %}
+					<img style="content: var(--theme-community-logo-url); max-width: 40%; max-height: 400px;" src="{{ settings.appearance.get('color_scheme') == 'dark' ? settings.appearance.get('community_logo_dark', settings.appearance.get('community_logo')) : settings.appearance.get('community_logo') }}">
+				{% else %}
+					{{ settings.general.get('community_name') }}
+				{% endif %}
+			</h1>
+			<div class="container">
+				<div class="row">
+					<div class="col-4" data-aos="fade-right">
+						<div class="card" style="width: 18rem;">
+							<div class="card-img-caption">
+								<img class="profilecircle" src="{{ user.avatar }}">
+								<span class="card-img-top">
+									<img {{ not loadingscreen.profile_cover ? 'class="blurred-profile"' }} src="{{ loadingscreen.profile_cover ? loadingscreen.profile_cover: user.avatar }}">
+								</span>
+							</div>
+							<div class="card-body">
+								<div align="center">
+									<h4 class="card-title mb-0">{{ 'welcome'|lang('<span style="color:' ~ user.group.color ?? 'inherit' ~ '">' ~ user.steam.personaname ~ '</span>')|safehtml|raw }}</h4>
+									{% if db_data %}
+										<p class="mt-2 mb-0 text-muted">
+											{% if db_data.darkrp %}
+												<span>{{ 'darkrp_wallet'|lang(db_data.darkrp.wallet|number_format) }}</span>
+											{% endif %}
+											{% if db_data.darkrp and (db_data.pointshop or db_data.pointshop2) %}&middot;
+											{% endif %}
+											{% if db_data.pointshop %}
+												<span>{{ 'pointshop_points'|lang(db_data.pointshop.points|number_format) }}</span>
+											{% endif %}
+											{% if db_data.pointshop and db_data.pointshop2 %}&middot;
+											{% endif %}
+											{% if db_data.pointshop2 %}
+												<span>{{ 'pointshop2_points'|lang(db_data.pointshop2.points|number_format, db_data.pointshop2.premiumPoints|number_format) }}</span>
+											{% endif %}
+										</p>
+									{% endif %}
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-4{% if columns == 2 %} offset-2{% endif %}" data-aos="fade{% if columns == 2 %}-left{% endif %}">
+						<div class="card me-4" style="width: 18rem;">
+							<div class="card-img">
+								<img class="card-img-top" id="mappreview">
+							</div>
+							<div class="card-body">
+								<div align="center">
+									<h5 class="card-title mb-0">{{ 'gamemode_map'|lang('%gm', '%map')|safehtml|replace({'%gm': '<span id="gamemode">TTT</span>', '%map': '<span id="mapname">cs_office</span>'})|raw }}</h5>
+								</div>
+							</div>
+						</div>
+					</div>
+					{% if columns == 3 %}
+						<div class="col-4" data-aos="fade-left">
+							{% if loadingscreen.about_us %}
+								<div class="card text-center" style="width: 18rem;" id="aboutuscard">
+									<div class="card-header">
+										<h5 class="my-0 font-weight-normal">{{ 'about_us'|lang }}</h5>
+									</div>
+									<div class="card-body">
+										<p class="my-0">{{ loadingscreen.about_us|safehtml|raw }}</p>
+									</div>
+								</div>
+							{% endif %}
+							{% if loadingscreen.rules %}
+								<div class="card text-center" style="width: 18rem;" id="rulescard">
+									<div class="card-header">
+										<h5 class="my-0 font-weight-normal">
+											<i class="fas fa-gavel me-1"></i>
+											{{ 'rules'|lang }}
+										</h5>
+									</div>
+									<div class="card-body">
+										<p class="my-0">{{ loadingscreen.rules|safehtml|raw }}</p>
+									</div>
+								</div>
+							{% endif %}
+						</div>
+					{% endif %}
+				</div>
+			</div>
+			<div class="container">
+				<div class="row">
+					<div class="col-12" data-aos="fade-up">
+						<div class="card text-center" style="width: 58rem;">
+							<div class="card-header">
+								<h5 class="my-0 font-weight-normal">
+									<span id="dlstatus">Retrieving server info...</span>
+								</h5>
+							</div>
+							<div class="card-body mb-0 pt-0">
+								<p class="my-2 text-muted">
+									<i class="fas fa-download me-1"></i>
+									<span id="curfilename">No files downloading</span>
+								</p>
+								<div class="progress">
+									<div class="progress-bar bg-custom progress-bar-striped progress-bar-animated" role="progressbar" id="progressbar" style="width: 100%"></div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<script>
+        function GameDetails(
+            servername,
+            serverurl,
+            mapname,
+            maxplayers,
+            steamid,
+            gamemode
+        ) {
+            if (gamemode == 'darkrp') {
+                gamemode = 'DarkRP';
+            } else if (gamemode == 'sandbox') {
+                gamemode = 'Sandbox';
+            } else if (gamemode == 'terrortown') {
+                gamemode = 'TTT';
+            }
+            document.getElementById('gamemode').innerHTML = gamemode;
+            document.getElementById('mapname').innerHTML = mapname;
+            document.getElementById('mappreview').src = '/api/loadingscreens/mapicons/' + mapname;
+        }
+
+        GameDetails('', '', 'cs_office', '30', '{{ user.steamid }}', 'terrortown'); // preview
+
+        var totalFiles, neededFiles;
+
+        function SetStatusChanged(status) {
+            document.getElementById('dlstatus').innerHTML = status;
+            if (status === 'Sending client info...') {
+                SetFilesNeeded(0);
+                UpdateLoadingPercentage(0, 0);
+            }
+        }
+
+        function DownloadingFile(fileName) {
+            document.getElementById('curfilename').innerHTML = ' ' + fileName;
+            UpdateLoadingPercentage(parseInt(totalFiles), parseInt(neededFiles));
+        }
+
+        function SetFilesTotal(total) {
+            totalFiles = total;
+        }
+
+        function SetFilesNeeded(needed) {
+            neededFiles = needed;
+        }
+
+        function UpdateLoadingPercentage(total, needed) {
+            var percentage = 100 - Math.round((needed / total) * 100);
+            document.getElementById('progressbar').style.width = percentage + '%';
+        }
+	</script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/cash/8.1.0/cash.min.js" integrity="sha512-sgDgZX/GgfD7qSeMjPN/oE9EQgXZJW55FIjdexVT60QerG2gAWhR9QDQEGt3O90Dy9jVcwMWsoTMhLgldIiKXw==" crossorigin="anonymous"></script>
+	<script>
+        $(window).on('resize', function() {
+            $('body').css({
+                position: 'relative',
+                left: ($(window).width() - $('body').outerWidth()) / 2,
+                top: ($(window).height() - $('body').outerHeight()) / 2,
+            });
+        });
+        $(function() {
+            $(window).trigger('resize');
+        });
+	</script>
+	{% if loadingscreen.about_us and loadingscreen.rules %}
+		<script>
+            var active = 'rulescard';
+            function toggleActiveCard() {
+                if (active == 'rulescard') {
+                    $('#rulescard').hide();
+                    $('#aboutuscard').show();
+                    active = 'aboutuscard';
+                } else {
+                    $('#rulescard').show();
+                    $('#aboutuscard').hide();
+                    active = 'rulescard';
+                }
+            }
+            toggleActiveCard();
+            $(function() {
+                setInterval(toggleActiveCard, 10000);
+            });
+		</script>
+	{% endif %}
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha512-A7AYk1fGKX6S2SsHywmPkrnzTZHrgiVT7GcQkLGDe2ev0aWb8zejytzS8wjo7PGEXKqJOrjQ4oORtnimIRZBtw==" crossorigin="anonymous"></script>
+	<script>
+		AOS.init();
+	</script>
+{% endblock %}

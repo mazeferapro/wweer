@@ -1,0 +1,5 @@
+<meta property="og:site_name" content="{{ settings.general.get('community_name', core_name) }}">
+<meta property="og:title" content="{{ title }}">
+{% if settings.appearance.has('community_logo') %}
+	<meta property="og:image" content="{{ settings.appearance.community_logo }}">
+{% endif %}

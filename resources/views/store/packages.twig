@@ -1,0 +1,20 @@
+{% extends 'templates/app.twig' %}
+
+{% block title %}{{ 'store'|lang }} - {{ 'packages'|lang }}{% endblock %}
+
+{% block content %}
+	{% include 'store/_navbar.twig' %}
+	<div class="container mt-3">
+		{% if auth.check %}
+			<p class="store-tos-disclaimer text-center">{{ 'tos_purchase_disclaimer'|lang('<a href="' ~ url_for('tos') ~'">' ~ 'tos'|lang ~ '</a>')|safehtml|raw }}</p>
+		{% endif %}
+		<div class="justify-content-center">
+			<store-packages :packages="{{ store_packages|json_encode() }}" :categories="{{ store_package_categories|json_encode() }}" :signed-in="{{ auth.check ? 'true': 'false' }}"></store-packages>
+		</div>
+	</div>
+{% endblock %}
+
+{% block scripts %}
+	{% include 'store/_globals_script.twig' %}
+	{% include 'store/_payment_processors.twig' %}
+{% endblock %}

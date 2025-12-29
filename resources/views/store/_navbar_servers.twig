@@ -1,0 +1,6 @@
+{% if navbar_servers|length > 1 %}
+    <base-navbar
+        current-url="{{ current_url()|replace({'/packages/': ''}) }}"
+        :links="{{ navbar_servers|map(server => { 'name': server.name, 'url': server.id })|json_encode() }}"
+    ></base-navbar>
+{% endif %}

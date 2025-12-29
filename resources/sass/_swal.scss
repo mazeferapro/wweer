@@ -1,0 +1,35 @@
+.swal2-popup.swal2-modal,
+.swal2-popup.swal2-toast.swal2-toast {
+    background-color: var(--theme-bg-primary);
+    border: 1px solid rgba(0, 0, 0, 0.125);
+}
+
+.swal2-popup .swal2-actions .swal2-styled.swal2-confirm {
+    background-color: var(--bs-primary);
+}
+
+.swal2-popup .swal2-actions .swal2-styled.swal2-cancel {
+    background: none !important;
+    box-shadow: none !important;
+    color: var(--bs-primary);
+}
+
+.swal2-popup .swal2-styled.swal2-cancel:hover {
+    text-decoration: underline;
+}
+
+.swal2-loading .swal2-loader {
+    border-top-color: var(--bs-primary);
+    border-bottom-color: var(--bs-primary);
+}
+
+.swal2-popup button {
+    transition: background-color 0.15s ease-in-out;
+}
+
+.swal2-popup .swal2-input,
+.swal2-popup .swal2-input:focus,
+.swal2-select,
+.swal2-select:focus {
+  border-color: var(--theme-border-outer);
+}

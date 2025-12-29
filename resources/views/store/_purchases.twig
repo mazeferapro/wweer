@@ -1,0 +1,19 @@
+{% if auth.hasPermission('store_manage_user') %}
+    <purchases-administration
+        :credits-enabled="{{ settings.store.get('credits_enabled', false) ? 'true' : 'false' }}"
+        :user="{{ user|json_encode() }}"
+        :servers="{{ servers|json_encode() }}"
+    ></purchases-administration>
+{% endif %}
+<h3 class="title">{{ 'payments'|lang }}</h3>
+<payment-cards user-id="{{ user.id }}"></payment-cards>
+<br>
+<h3 class="title">{{ 'package_purchases'|lang }}</h3>
+<package-purchase-cards
+    :can-manage-purchases="{{ auth.hasPermission('store_manage_user')|json_encode() }}"
+    user-id="{{ user.id }}"
+></package-purchase-cards>
+{% if settings.store.get('credits_enabled', false) %}
+    <h3 class="title mt-3">{{ 'credits'|lang }}</h3>
+    <store-credits-balance-table user-id="{{ user.id }}"></store-credits-balance-table>
+{% endif %}

@@ -1,0 +1,9 @@
+<meta name="theme-color" content="{{ settings.get('theme').color_primary }}">
+<link rel="stylesheet" href="{{ 'css/app.css'|mix }}">
+<link rel="stylesheet" href="/css/dynamic?hash={{ dynamic_css_hash }}">
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.1.1/css/all.css" integrity="sha384-/frq1SRXYH/bSyou/HUp/hib7RVN1TawQYja658FEOodR/FQBKVqT9Ol+Oz3Olq5" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,700" rel="stylesheet">
+{% if settings.appearance.get('modifier_seasonal_winter') %}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Snowstorm/20131208/snowstorm-min.js"></script>
+    <script>snowStorm.className = 'snow'; snowStorm.snowCharacter = '❄'; snowStorm.flakeWidth = 32; snowStorm.flakeHeight = 32;</script>
+{% endif %}

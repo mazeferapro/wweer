@@ -1,0 +1,142 @@
+{% extends 'templates/app.twig' %}
+
+{% block title %}{{ 'home'|lang }}{% endblock %}
+
+{% block head %}
+	{% if settings.general.has('community_slogan') %}
+		<meta name="description" property="og:description" content="{{ settings.general.community_slogan }}">
+	{% endif %}
+	{% if 'video' not in parallax_background.media_type %}
+		<style>
+			.parallax::before {
+				background: url("{{ parallax_background.url ?? '/img/ember.jpg' }}") no-repeat;
+			}
+		</style>
+	{% endif %}
+{% endblock %}
+
+{% block content %}
+	<div style="position: relative;">
+		<div class="parallax">
+			{% if 'video' in parallax_background.media_type %}
+				<video autoplay muted loop>
+					<source type="{{ parallax_background.media_type }}" src="{{ parallax_background.url }}">
+				</video>
+			{% endif %}
+			<div class="middle">
+				<h1 class="title-main ci mb-0">
+					{% if settings.landing.has('center_logo') %}
+						<img style="max-width: 75%;" src="{{ settings.landing.center_logo }}">
+					{% else %}
+						{{ settings.general.get('community_name', core_name) }}
+					{% endif %}
+				</h1>
+				{% if settings.general.has('community_slogan') %}
+					<h5>{{ settings.general.community_slogan }}</h5>
+				{% endif %}
+			</div>
+		</div>
+		{% if settings.landing.get('display_community', false) %}
+			<div class="alternatebg">
+				<h1 class="title text-center pb-4" data-aos="fade-down">{{ 'community_title'|lang }}</h1>
+				<div class="container">
+					<div class="row justify-content-center">
+						{% for statistic, data in community %}
+							<div class="col-sm-6 col-lg-4 col-xl-3" data-aos="fade-up">
+								{% if data.url %}<a href="{{ data.url }}" target="_blank" rel="noopener" class="nounderline">{% endif %}
+								<base-card class="hoverscale text-center" body-class-modifiers="d-flex align-items-center justify-content-around">
+									<base-icon icon="{{ data.icon }} fa-3x fa-fw"></base-icon>
+									<div>
+										<h5 class="my-0 text-nowrap title text-muted">{{ statistic|lang }}</h5>
+										<span class="fs-2 title">{{ data.value|number_format }}</span>
+									</div>
+								</base-card>
+								{% if data.url %}</a>{% endif %}
+							</div>
+						{% endfor %}
+					</div>
+				</div>
+			</div>
+		{% endif %}
+		{% if settings.landing.get('display_features', false) %}
+			<div class="alternatebg">
+				<h1 class="title text-center pb-4" data-aos="fade-down">{{ 'features_title'|lang }}</h1>
+				<div class="container">
+					<div class="row justify-content-center">
+						{% for feature in features %}
+							<div class="col-auto" data-aos="fade-up">
+								<base-card class="hoverscale text-center" style="width: 18rem;">
+									<base-icon icon="{{ feature.icon }} fa-5x" style="margin-bottom: 0.2em;"></base-icon>
+									<h3 class="card-title">{{ feature.title }}</h3>
+									<h6 class="card-text">{{ feature.description|safehtml|raw }}</h6>
+								</base-card>
+							</div>
+						{% endfor %}
+					</div>
+				</div>
+			</div>
+		{% endif %}
+		{% if settings.landing.get('display_servers', false) %}
+			<div class="alternatebg">
+				<h1 class="title text-center pb-4" data-aos="fade-down">{{ 'servers_title'|lang }}</h1>
+				<server-cards
+					:always-display-address="{{ settings.servers.display_address ? 'true' : 'false' }}"
+					:servers="{{ servers }}"
+					:query-individually="{{ servers_query_individually ? 'true' : 'false' }}"
+				></server-cards>
+			</div>
+		{% endif %}
+		{% if settings.landing.get('display_discord', false) and settings.landing.discord_server_id %}
+			<div class="alternatebg" style="overflow-x: hidden;">
+				<div class="container">
+					<div class="row justify-content-center align-items-center">
+						<div class="col-12 col-md-auto" data-aos="fade-right">
+							<h1 class="title text-center mb-0 pb-4 pb-md-0">{{ 'discord_title'|lang }}</h1>
+							<img class="discord-logo d-none d-md-block mx-auto" src="/img/discord-logo.svg" style="height: 90px;">
+						</div>
+						<div class="col-auto" data-aos="fade-left">
+							<div class="discord-widget hoverscale" style="max-width: 500px; max-height:350px; width: 90vw; height: 40vh;">
+								<iframe src="https://discord.com/widget?id={{ settings.landing.discord_server_id }}&theme=dark" loading="lazy" width="100%" height="100%" allowtransparency="true" frameborder="0"></iframe>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		{% endif %}
+		{% if settings.landing.get('display_team', false) and staff_members %}
+			<div class="alternatebg">
+				<h1 class="title text-center pb-4" data-aos="fade-down">{{ 'team_title'|lang }}</h1>
+				<div class="container">
+					<div class="row justify-content-center">
+						{% for staff_member in staff_members %}
+							<div class="col-auto" data-aos="fade-up">
+								<base-card
+									class="hoverscale"
+									style="width: 18rem;"
+									caption-href="{{ url_for('user', { id: staff_member.user.id }) }}"
+									caption-img-class="profilecircle"
+									caption-img-src="{{ staff_member.user.avatar }}"
+									img-src-fallback="/img/avatar.svg"
+									img-src="{{ staff_member.image ?? staff_member.user.avatar }}"
+									img-class="{{ staff_member.image ? '' : 'blurred-profile' }}"
+								>
+									<h3 class="card-title text-center mb-0">{{ staff_member.nameoverride ?? staff_member.user.name }}</h3>
+									<h6 class="card-text text-center">
+										<span class="title" style="color: {{ staff_member.user.role.color }}">
+											{% if staff_member.user.role.icon %}
+												<base-icon class="{{ staff_member.user.role.icon }} me-1"></base-icon>
+											{% endif %}
+											{{ staff_member.user.role.name }}
+										</span>
+										{{ staff_member.user.role.name and staff_member.server_relationship.name ? ' | ' }}
+										{{ staff_member.server_relationship.name }}
+									</h6>
+								</base-card>
+							</div>
+						{% endfor %}
+					</div>
+				</div>
+			</div>
+		{% endif %}
+	</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+<base-card header="{{ 'info'|lang }}">
+    <div class="row text-center justify-content-evenly gy-2">
+        <div class="col-auto">
+            <h5 class="title my-0 text-muted">{{ 'joined'|lang }}</h5>
+            <span class="fs-4 title">{{ '{{ "' ~ user.created ~ 'Z" | moment("MMM Do YYYY, HH:mm") }}' }}</span>
+        </div>
+        {% if user.getAttribute('last_online') %}
+            <div class="col-auto">
+                <h5 class="title my-0 text-muted">{{ 'last_seen'|lang }}</h5>
+                <span class="fs-4 title" v-tooltip.hover.right title="{{ user.last_online|date('j F Y, G:i') }}">
+                    <time-ago datetime="{{ user.last_online }} Z"></time-ago>
+                </span>
+            </div>
+        {% endif %}
+        {% if user.getAttribute('last_played') %}
+            <div class="col-auto">
+                <h5 class="title my-0 text-muted">{{ 'last_played'|lang }}</h5>
+                <span class="fs-4 title" v-tooltip.hover.right title="{{ user.last_played|date('j F Y, G:i') }}">
+                    <time-ago datetime="{{ user.last_played }} Z"></time-ago>
+                </span>
+            </div>
+        {% endif %}
+    </div>
+</base-card>

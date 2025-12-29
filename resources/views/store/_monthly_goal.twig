@@ -1,0 +1,16 @@
+<div class="text-center mb-4" data-aos="fade-down">
+	<h2>
+		{{ 'monthly_goal'|lang }}
+		<small class="text-muted">
+			{{ (statistics.monthly_revenue / 100)|round(2) }}
+			/
+			{{ settings.store.monthly_goal|round(2) }}
+			{{ settings.store.currency }}
+		</small>
+	</h2>
+	<div class="col-s-12 col-md-6 offset-md-3">
+		<div class="progress">
+			<div class="progress-bar bg-custom progress-bar-striped progress-bar-animated" role="progressbar" style="width: {{ statistics.monthly_revenue / settings.store.monthly_goal }}%"></div>
+		</div>
+	</div>
+</div>

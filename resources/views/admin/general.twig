@@ -1,0 +1,32 @@
+{% extends 'templates/app.twig' %}
+
+{% block title %}Admin - General{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="justify-content-center">
+            <general-settings
+                :auth={{ general_settings_auth|json_encode() }}
+                :auth-providers="{{ auth_providers|json_encode() }}"
+                :initial-settings="{{ settings.get('general', '{}') }}"
+                :php-extensions="{{ php_extensions|json_encode() }}"
+            ></general-settings>
+            <navbar-link-manager></navbar-link-manager>
+            {% include 'admin/_task_scheduler.twig' %}
+            <base-card header="System information">
+                <h6 class="title">Version information</h6>
+                <module-table :can-manage="{{ auth.isSuperAdmin|json_encode() }}"></module-table>
+                {% if auth.isSuperAdmin %}
+                    <h6 class="title">PHP information</h6>
+                    <iframe class="col-12" style="height: 30vh" frameborder="0" srcdoc="{{ phpinfo }}"></iframe>
+                {% endif %}
+            </base-card>
+            {% if auth.hasPermission('audit_log_read') %}
+                <base-card header="Audit logs">
+                    <audit-logs-table :can-truncate="{{ auth.isSuperAdmin|json_encode() }}"></audit-logs-table>
+                </base-card>
+            {% endif %}
+            <cache-settings></cache-settings>
+        </div>
+    </div>
+{% endblock %}

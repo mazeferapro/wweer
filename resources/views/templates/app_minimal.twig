@@ -1,0 +1,14 @@
+{% extends 'templates/base.twig' %}
+
+{% block head %}
+	<style>body { display: flex; flex-direction: column; min-height: calc(100vh); }</style>
+{% endblock %}
+
+{% block body %}
+	{% include 'partials/_background.twig' %}
+	<div id="app" class="d-flex flex-column flex-grow-1">
+		{% block content %}{% endblock %}
+	</div>
+	{% include 'templates/_app_scripts.twig' %}
+	<script>globalThis.app.mount();</script>
+{% endblock %}
